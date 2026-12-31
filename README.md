@@ -83,20 +83,6 @@ If a listing doesn't mention something, the app doesn't guess it. It skips that 
 - Cars with a severe damage record are never suggested as the "add a bit more" option.
 - Homes for sale are not compared with homes for rent.
 
-## Security Considerations
-
-API keys are only used on the server. After you save a key, the code on the page can't read it. The server also checks the data it receives, limits its size and hides anything that looks like a key in the logs. I added security headers to the pages too.
-
-If you want to put it online, keep these in mind:
-
-- There is no login, so if you put your own key in `.env`, visitors can use it up to the request limits.
-- The key in the browser cookie is not encrypted. Use HTTPS, and don't save your key on a shared computer.
-- The limit per IP uses the `X-Forwarded-For` header, which can be faked. Run the site behind a proxy that sets it. The total limit works either way.
-- The cache and limits are kept in memory. They reset when the server restarts and are not shared between servers.
-- Listing pictures are loaded directly from the site they are on, so that site can see the visitor's IP.
-
-To report a security problem, see [SECURITY.md](SECURITY.md).
-
 ## Notes
 
 Things I could add later:
