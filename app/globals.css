@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  color-scheme: light;
+  --zemin: #edf0f3; --yuzey: #ffffff; --metin: #17202a; --soluk: #52606e; --cizgi: #ccd4dc; --cizgi-koyu: #7b8a99;
+  --vurgu: #1f4b99; --vurgu-ust: #ffffff; --usta: #e3ebf8; --usta-cizgi: #a9bfe6;
+  --fark: #fbf0d4; --iyi: #17693f; --hata: #a3261d; --hata-zemin: #fbe9e7;
+  --tabela: #17397a; --ibre: #f2b705;
+}
+[data-tema="koyu"] {
+  color-scheme: dark;
+  --zemin: #10161d; --yuzey: #19222c; --metin: #e6ecf2; --soluk: #a3b0bd; --cizgi: #2f3c4a; --cizgi-koyu: #75869a;
+  --vurgu: #93b6f6; --vurgu-ust: #0d1930; --usta: #1c2b46; --usta-cizgi: #3d5688;
+  --fark: #38311c; --iyi: #7fd3a3; --hata: #ff9d92; --hata-zemin: #3b1f1d;
+  --tabela: #152a52; --ibre: #f5c431;
+}
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-zemin: var(--zemin); --color-yuzey: var(--yuzey); --color-metin: var(--metin); --color-soluk: var(--soluk);
+  --color-cizgi: var(--cizgi); --color-cizgi-koyu: var(--cizgi-koyu); --color-vurgu: var(--vurgu); --color-vurgu-ust: var(--vurgu-ust);
+  --color-usta: var(--usta); --color-usta-cizgi: var(--usta-cizgi); --color-fark: var(--fark); --color-iyi: var(--iyi);
+  --color-hata: var(--hata); --color-hata-zemin: var(--hata-zemin); --color-tabela: var(--tabela); --color-ibre: var(--ibre);
+}
+@layer base {
+  body { background: var(--zemin); color: var(--metin); font-family: var(--font-sans); line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+  h1, h2 { font-stretch: 80%; font-weight: 750; letter-spacing: -.005em; }
+  html { scroll-behavior: smooth; }
+  button, select, summary { cursor: pointer; }
+  button:disabled, input:disabled { cursor: not-allowed; opacity: .6; }
+  :focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(10 16 24 / .6); }
+}
+@utility rakam { font-variant-numeric: tabular-nums; }
+@utility girdi {
+  width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--cizgi-koyu); border-radius: 6px;
+  background: var(--yuzey); color: var(--metin);
+}
+@utility dugme {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem;
+  border: 1px solid var(--cizgi-koyu); border-radius: 6px; background: var(--yuzey); font-weight: 600; text-align: center;
+  &:hover:not(:disabled) { border-color: var(--vurgu); color: var(--vurgu); }
+}
+@utility dugme-ana {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .6rem 1.25rem;
+  border-radius: 6px; background: var(--vurgu); color: var(--vurgu-ust); font-weight: 650; text-align: center;
+  &:hover:not(:disabled) { filter: brightness(1.1); }
+}
+/* Kumpas cetveli: kısa ve uzun çizgiler */
+@utility cetvel {
+  background:
+    repeating-linear-gradient(90deg, var(--cizgi-koyu) 0 1px, transparent 1px 10%) top / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--cizgi-koyu) 0 1px, transparent 1px 2%) top / 100% 45% no-repeat;
+  border-top: 1px solid var(--cizgi-koyu);
+}
+@utility bag { font-weight: 550; color: var(--vurgu); text-decoration: underline; text-underline-offset: 4px; &:hover { text-decoration-thickness: 2px; } }
+@utility pano { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 10px; }
+@utility iskelet { background: var(--cizgi); border-radius: 6px; animation: nabiz 1.4s ease-in-out infinite; }
+@keyframes nabiz { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

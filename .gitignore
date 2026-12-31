@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: only the placeholder file is tracked
+.env*
+!.env.example
+*.pem
+*.key
+
+# Logs and local tooling
+*.log
+.claude/
+.vscode/
+.idea/
+.vercel/
+.DS_Store
+Thumbs.db

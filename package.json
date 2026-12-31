@@ -1,0 +1,47 @@
+{
+  "name": "usta-gozu",
+  "version": "0.1.0",
+  "description": "Turkish car and home listing advisor that compares a listing with its closest match and a slightly more expensive alternative.",
+  "private": true,
+  "license": "MIT",
+  "author": "Cihan Kahyaoğlu (https://github.com/CihanKahyaoglu)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CihanKahyaoglu/usta-gozu-listing-advisor.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "lint": "biome lint",
+    "tip": "tsc --noEmit",
+    "veri": "node scripts/demo-uret.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/archivo": "^6.0.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
